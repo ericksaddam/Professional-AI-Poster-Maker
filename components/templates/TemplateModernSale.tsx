@@ -15,7 +15,6 @@ export const TemplateModernSale = forwardRef<HTMLDivElement, TemplateProps>(({ i
     <div
       ref={ref}
       className={`w-full aspect-square bg-[#050505] font-sans rounded-none shadow-2xl overflow-hidden relative flex flex-col transition-all duration-500 ${isPlaceholder ? 'border-4 border-dashed border-gray-300' : ''}`}
-      style={{ fontFamily: "'Roboto', sans-serif" }}
     >
         {/* Layout: Sidebar (35%) + Image (65%) */}
         <div className="flex h-full w-full">

@@ -14,8 +14,7 @@ export const TemplateBoldOrange = forwardRef<HTMLDivElement, TemplateProps>(({ i
   return (
     <div
       ref={ref}
-      className={`w-full aspect-square bg-[#ebebeb] font-sans rounded-none shadow-2xl overflow-hidden relative flex flex-col transition-all duration-500 ${isPlaceholder ? 'border-4 border-dashed border-gray-300' : ''}`}
-      style={{ fontFamily: "'Poppins', sans-serif" }}
+      className={`w-full aspect-square bg-[#ebebeb] font-poppins rounded-none shadow-2xl overflow-hidden relative flex flex-col transition-all duration-500 ${isPlaceholder ? 'border-4 border-dashed border-gray-300' : ''}`}
     >
         <div className="h-full w-full p-4 flex flex-col">
             

@@ -14,8 +14,7 @@ export const TemplateCorporateBlue = forwardRef<HTMLDivElement, TemplateProps>((
   return (
     <div
       ref={ref}
-      className={`w-full aspect-square bg-white font-sans rounded-none shadow-2xl overflow-hidden relative flex flex-col transition-all duration-500 ${isPlaceholder ? 'border-4 border-dashed border-gray-300' : ''}`}
-      style={{ fontFamily: "'Poppins', sans-serif" }}
+      className={`w-full aspect-square bg-white font-poppins rounded-none shadow-2xl overflow-hidden relative flex flex-col transition-all duration-500 ${isPlaceholder ? 'border-4 border-dashed border-gray-300' : ''}`}
     >
       {/* Image Section (Full Bleed) */}
       <div className="relative h-[65%] w-full overflow-hidden">

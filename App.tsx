@@ -55,9 +55,13 @@ export default function App() {
       setGeneratedContent({ image: editedImage, textContent: posterTextContent });
       posterRefs.current = []; // Reset refs for the new templates
       setStep(4);
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      setError('Failed to generate poster content. Please check your prompt and try again.');
+      if (e.message && e.message.includes("Cannot connect to the server")) {
+          setError("CONNECTION ERROR: Cannot reach the backend server. Please make sure you have run 'npm start' inside the 'backend' folder.");
+      } else {
+          setError(e.message || 'Failed to generate poster content. Please check your prompt and try again.');
+      }
     } finally {
       setIsLoading(false);
     }
@@ -120,7 +124,7 @@ export default function App() {
         return (
             <div className="w-full max-w-lg mx-auto">
                 <StepIndicator currentStep={1} />
-                <h2 className="text-2xl font-bold text-[#2c4c3b] mb-2">Describe Your Poster</h2>
+                <h2 className="text-2xl font-poppins font-bold text-[#2c4c3b] mb-2">Describe Your Poster</h2>
                 <p className="text-gray-600 mb-4">What is the main message? Think about crop health, new technology, or a market update.</p>
                 <textarea
                     className="w-full p-3 bg-white/50 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-[#f9a826] focus:border-[#f9a826] transition"
@@ -142,7 +146,7 @@ export default function App() {
         return (
             <div className="w-full max-w-lg mx-auto">
                  <StepIndicator currentStep={2} />
-                 <h2 className="text-2xl font-bold text-[#2c4c3b] mb-2">Upload a Base Image</h2>
+                 <h2 className="text-2xl font-poppins font-bold text-[#2c4c3b] mb-2">Upload a Base Image</h2>
                  <p className="text-gray-600 mb-4">Choose a high-quality photo. This could be a picture of a field, a crop, or farming equipment.</p>
                 <ImageUploader onImageUpload={handleImageUpload} />
             </div>
@@ -151,7 +155,7 @@ export default function App() {
         return (
              <div className="w-full max-w-lg mx-auto">
                 <StepIndicator currentStep={3} />
-                <h2 className="text-2xl font-bold text-[#2c4c3b] mb-2">Edit Your Image</h2>
+                <h2 className="text-2xl font-poppins font-bold text-[#2c4c3b] mb-2">Edit Your Image</h2>
                 <p className="text-gray-600 mb-4">Describe how you want to change the image. Be creative!</p>
                 <div className="mb-4">
                   <img src={`data:${baseImage?.type};base64,${baseImage?.base64}`} alt="Preview" className="rounded-lg shadow-md max-h-64 mx-auto" />
@@ -174,11 +178,26 @@ export default function App() {
     <div className="min-h-screen flex flex-col items-center p-4 sm:p-6 lg:p-8">
       <div className="w-full max-w-7xl mx-auto">
         <header className="text-center mb-10">
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#2c4c3b] tracking-tight">Scep Consulting Ltd AI auto poster maker</h1>
+          <h1 className="text-4xl sm:text-5xl font-poppins font-extrabold text-[#2c4c3b] tracking-tight">Scep Consulting Ltd AI auto poster maker</h1>
           <p className="mt-2 text-lg text-gray-500">Developed by Ovilgroup. All Right Reserved.</p>
         </header>
 
-        {error && <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6 max-w-lg mx-auto" role="alert">{error}</div>}
+        {error && (
+            <div className={`border px-4 py-3 rounded-lg relative mb-6 max-w-xl mx-auto ${error.includes("CONNECTION ERROR") ? 'bg-blue-100 border-blue-400 text-blue-800' : 'bg-red-100 border-red-400 text-red-700'}`} role="alert">
+                <strong className="font-bold block mb-1">{error.includes("CONNECTION ERROR") ? "Backend Disconnected" : "Error"}</strong>
+                <span className="block sm:inline">{error}</span>
+                {error.includes("CONNECTION ERROR") && (
+                    <div className="mt-2 text-sm bg-blue-200 p-2 rounded">
+                        <p className="font-semibold">How to fix:</p>
+                        <ol className="list-decimal pl-4 mt-1">
+                            <li>Open a new terminal</li>
+                            <li>Run: <code>cd backend</code></li>
+                            <li>Run: <code>npm start</code></li>
+                        </ol>
+                    </div>
+                )}
+            </div>
+        )}
         
         <main>
           {step < 4 && (
@@ -204,7 +223,7 @@ export default function App() {
                  )}
                </div>
                <div className="w-full">
-                  <h2 className="text-2xl font-bold text-[#2c4c3b] mb-4 text-center lg:text-left">Live Preview</h2>
+                  <h2 className="text-2xl font-poppins font-bold text-[#2c4c3b] mb-4 text-center lg:text-left">Live Preview</h2>
                   
                   {/* Template Selector Tabs */}
                   <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-4">
@@ -245,13 +264,13 @@ export default function App() {
 
           {step === 4 && !isLoading && generatedContent && (
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-[#2c4c3b] mb-2">Your Designs are Ready!</h2>
+              <h2 className="text-3xl font-poppins font-bold text-[#2c4c3b] mb-2">Your Designs are Ready!</h2>
               <p className="text-gray-500 mb-8">We've created 4 unique styles for your campaign. Choose your favorite.</p>
               
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
                   {templates.map(({ Component, name }, index) => (
                     <div key={name} className="flex flex-col gap-4 items-center group">
-                       <h3 className="text-xl font-bold text-[#2c4c3b] group-hover:text-[#f9a826] transition-colors">{name} Design</h3>
+                       <h3 className="text-xl font-poppins font-bold text-[#2c4c3b] group-hover:text-[#f9a826] transition-colors">{name} Design</h3>
                       <div className="w-full transition-transform duration-300 group-hover:scale-[1.02]">
                           <Component
                             ref={(el: HTMLDivElement | null) => { posterRefs.current[index] = el; }}

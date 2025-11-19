@@ -14,8 +14,7 @@ export const TemplateVibrantCurves = forwardRef<HTMLDivElement, TemplateProps>((
   return (
     <div
       ref={ref}
-      className={`w-full aspect-square bg-gray-900 font-sans rounded-none shadow-2xl overflow-hidden relative flex flex-col transition-all duration-500 ${isPlaceholder ? 'border-4 border-dashed border-gray-300' : ''}`}
-      style={{ fontFamily: "'Montserrat', sans-serif" }}
+      className={`w-full aspect-square bg-gray-900 font-montserrat rounded-none shadow-2xl overflow-hidden relative flex flex-col transition-all duration-500 ${isPlaceholder ? 'border-4 border-dashed border-gray-300' : ''}`}
     >
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
