@@ -1,0 +1,5 @@
+{
+  "name": "Scep Consulting Ltd AI auto poster maker",
+  "description": "An AI-powered agent for agricultural consultants to automatically create professional and attractive posters for social media. Users can describe the post content, upload an image, and use text prompts to edit the image, generating a complete poster ready for download.",
+  "requestFramePermissions": []
+}
