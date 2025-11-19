@@ -32,6 +32,10 @@ export async function editImage(base64Image: string, mimeType: string, prompt: s
     };
   } catch (error: any) {
     console.error('Frontend Service Error:', error);
+    // Check for network connection errors (server down)
+    if (error.message === 'Failed to fetch' || error.name === 'TypeError') {
+        throw new Error("Cannot connect to the server. Please ensure the backend is running.");
+    }
     throw error;
   }
 }
@@ -57,6 +61,10 @@ export async function generatePosterText(description: string): Promise<PosterTex
     return await response.json();
   } catch (error: any) {
     console.error('Frontend Service Error:', error);
+    // Check for network connection errors (server down)
+    if (error.message === 'Failed to fetch' || error.name === 'TypeError') {
+        throw new Error("Cannot connect to the server. Please ensure the backend is running.");
+    }
     throw error;
   }
 }

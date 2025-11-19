@@ -1,20 +1,51 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Scep Consulting Ltd AI Poster Maker
 
-# Run and deploy your AI Studio app
+This is a full-stack application for generating agricultural posters using Google Gemini AI.
 
-This contains everything you need to run your app locally.
+## Project Structure
 
-View your app in AI Studio: https://ai.studio/apps/drive/19LFV1qRS8bxEBA8XuynfB-XLyOS0m8P2
+The project follows a common monorepo structure:
 
-## Run Locally
+-   **Frontend (Root):** The main directory contains the React/Vite frontend application (`App.tsx`, `components/`, `public/`, etc.).
+-   **Backend (`/backend`):** The `backend` folder contains the Node.js/Express server that handles API requests and API key security.
 
-**Prerequisites:**  Node.js
+## How to Run Locally
 
+You need to run **two** separate terminals to use this app.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 1. Start the Backend (Server)
+This handles the AI processing.
+
+```bash
+cd backend
+npm install
+npm start
+```
+*You should see: "Backend server running on port 5000"*
+
+### 2. Start the Frontend (UI)
+This launches the web page.
+
+Open a **new** terminal window in the project root:
+
+```bash
+npm install
+npm run dev
+```
+*Open the URL shown (usually http://localhost:5173) in your browser.*
+
+## Environment Setup
+
+Ensure you have a `.env` file in the root directory with your API key:
+
+```
+API_KEY=your_google_gemini_api_key
+```
+
+## Deployment
+
+When deploying to production (e.g., Vercel, Render, Heroku):
+
+1.  **Frontend:** Deploy the root directory as a generic Vite/React app.
+2.  **Backend:** Deploy the `backend` subdirectory as a Node.js service.
+3.  **Configuration:** Set the `VITE_API_URL` environment variable in your frontend deployment to point to your deployed backend URL.
